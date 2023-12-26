@@ -2,5 +2,10 @@ Welcome to the DigitalClockNext wiki!
 
 <img src="https://digitalclock4.sourceforge.io/images/1554383353-mco.svg" width="200" />
 
+- [Quickstart guide](https://github.com/Kolcha/DigitalClockNext/wiki/Quickstart-guide)
+- [About portable version](https://github.com/Kolcha/DigitalClockNext/wiki/About-portable-version)
 - [How to create skin](https://github.com/Kolcha/DigitalClockNext/wiki/How-to-create-skin)
 - [Supported date/time formats](https://github.com/Kolcha/DigitalClockNext/wiki/Supported-date-time-formats)
+- [Custom separator characters](https://github.com/Kolcha/DigitalClockNext/wiki/Custom-separator-characters)
+- [Where are settings stored?](https://github.com/Kolcha/DigitalClockNext/wiki/Where-are-settings-stored%3F)
+- [Where to put custom skins?](https://github.com/Kolcha/DigitalClockNext/wiki/Where-to-put-custom-skins%3F)
