@@ -1,0 +1,5 @@
+Nothing special is required to start using this clock. Just launch it and enjoy!
+
+When it starts, apart from the clock itself, a small tray icon appears (where the system tray is available). Tray icon appearance depends on the operating system and may vary. In most cases it is purple, but on macOS, it follows the system theme: it is black on a light panel and white on a dark panel. This tray icon can be used at least to call the clock configuration dialog.
+
+Also, the configuration dialog can be called using the context menu, which appears on right-click on the clock. In environments without a system tray, this is only the way to call the configuration dialog. This is also the only way if multiple clock windows exist (in this case the "settings" menu option in the tray menu is disabled because each window can have its unique settings). But beware: when the "transparent for mouse events" option is enabled, you will be unable to click on the clock! All clicks will pass through it. In that case, manual configuration editing will be required.
