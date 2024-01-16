@@ -9,5 +9,3 @@ Clock uses date/time formatting provided by Qt, but with few exceptions/extensio
 - use `\\` ("escaped backslash") to get `\` and `\'` ("escaped single quote") to get `'`
 
 The rest is delegated to Qt, see Qt documentation for supported [date](https://doc.qt.io/qt-6/qdate.html#toString) and [time](https://doc.qt.io/qt-6/qtime.html#toString) formats. Day and month names are localized, some other locale-specific date/time formatting is also preserved.
-
-  NOTE: for now `\n` (new line) is not supported in formats and has no effect
