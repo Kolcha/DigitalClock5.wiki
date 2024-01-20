@@ -1,4 +1,4 @@
-For now only the legacy skin format is supported, so [the old guide](https://sourceforge.net/p/digitalclock4/wiki/How%20to%20create%20skin/) can be used "as quick start guide" to create compatible skin. But this legacy format was significantly extended with new features, full description can be found [here](https://github.com/Kolcha/DigitalClockNext/blob/master/doc/extended_legacy_skin_format.md). Any recommendations given in the old guide are still relevant and can be applied to newer skins.
+For now only the legacy skin format is supported, so [the old guide](https://sourceforge.net/p/digitalclock4/wiki/How%20to%20create%20skin/) can be used "as quick start guide" to create compatible skin. But this legacy format was significantly extended with new features, full description can be found [here](https://github.com/Kolcha/DigitalClockNext/wiki/Extended-legacy-skin-format). Any recommendations given in the old guide are still relevant and can be applied to newer skins.
 
 I would only add few general recommendations, and especially regarding "relaxed restrictions" usage:
 

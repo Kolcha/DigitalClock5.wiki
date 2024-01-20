@@ -1,6 +1,6 @@
 Welcome to the DigitalClockNext wiki!
 
-<img src="https://digitalclock4.sourceforge.io/images/1554383353-mco.svg" width="200" />
+<img src="https://digitalclock4.sourceforge.io/next/gh-wiki/home/1554383353-mco.svg" width="200" />
 
 - [Quickstart guide](https://github.com/Kolcha/DigitalClockNext/wiki/Quickstart-guide)
 - [Multiple timezones](https://github.com/Kolcha/DigitalClockNext/wiki/Multiple-timezones)
@@ -10,3 +10,4 @@ Welcome to the DigitalClockNext wiki!
 - [Custom separator characters](https://github.com/Kolcha/DigitalClockNext/wiki/Custom-separator-characters)
 - [Where are settings stored?](https://github.com/Kolcha/DigitalClockNext/wiki/Where-are-settings-stored%3F)
 - [Where to put custom skins?](https://github.com/Kolcha/DigitalClockNext/wiki/Where-to-put-custom-skins%3F)
+- [Extended legacy skin format](https://github.com/Kolcha/DigitalClockNext/wiki/Extended-legacy-skin-format)
