@@ -4,6 +4,7 @@ Welcome to the DigitalClockNext wiki!
 
 - [Quickstart guide](https://github.com/Kolcha/DigitalClockNext/wiki/Quickstart-guide)
 - [Multiple timezones](https://github.com/Kolcha/DigitalClockNext/wiki/Multiple-timezones)
+- [Multiple lines](https://github.com/Kolcha/DigitalClockNext/wiki/Multiple-lines)
 - [About portable version](https://github.com/Kolcha/DigitalClockNext/wiki/About-portable-version)
 - [How to create skin](https://github.com/Kolcha/DigitalClockNext/wiki/How-to-create-skin)
 - [Supported date/time formats](https://github.com/Kolcha/DigitalClockNext/wiki/Supported-date-time-formats)
