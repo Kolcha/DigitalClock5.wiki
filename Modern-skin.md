@@ -14,7 +14,7 @@ For the completeness (and maybe easier "quick start"), some complete examples ar
 
 ## How to read this document
 
-It is not strictly required to read the whole this document in sequential order. You can start with "General structure" and "Configuration file" sections, than jump to any of other sections you are interested in or even directly to "Examples" section and then go back to any other section for more details.
+It is not strictly required to read the whole this document in sequential order. You can start with "[General structure](#general-structure)" and "[Configuration file](#configuration-file)" sections, than jump to any of other sections you are interested in or even directly to "[Examples](#examples)" section and then go back to any other section for more details.
 
 Information in each section describes only some specific topic, so sections are mostly not related, but in some cases they refer to each other, so you will know where to look for more information if you need it.
 
@@ -56,10 +56,10 @@ The keys description follows:
   Unicode characters are supported and allowed, but not recommended.
   Also avoid long strings (let's say 20-25 characters long).
   Both recommendations are based on some UI implementation details.
-- `layout` - array of layout items which defines how skin will look, see "Layout definition" for details, mandatory
+- `layout` - array of layout items which defines how skin will look, see "[Layout definition](#layout-definition)" for details, mandatory
   This is the "heart" of the skin, here you describe everything from geometry to colors.
   It can contain a lot of different items connected in many ways, so thats why no UI with fixed set of options is possible.
-- `resources` - "dictionary" which specifies all resources used in skin, see "Resources definition" for details, optional
+- `resources` - "dictionary" which specifies all resources used in skin, see "[Resources definition](#resources-definition)" for details, optional
   This is used to describe almost all (there are few exception) images (at least for now) used in the skin.
   The section is completely optional and may not present in config at all or just be empty as in the example above.
 
@@ -220,7 +220,7 @@ Alignment is applied only in the opposite direction to layout's direction, i.e. 
 
 If no alignment specified, items are aligned to their baseline.
 
-Any common options (e.g. transformation) can be applied to layout.
+Any [common options](#layout-definition) (e.g. transformation) can be applied to layout.
 
 ### Static item
 
@@ -240,7 +240,7 @@ Static image definition is very simple:
 }
 ```
 
-The only option that should be defined for the static image is `resource` - it should be set to any of resource IDs for images defined in the `resources` section. No further customization is possible for now, but will appear later.
+The only option that should be defined for the static image is `resource` - it should be set to any of resource IDs for images defined in the [`resources` section](#resources-definition). No further customization is possible for now, but will appear later.
 
 Defining static text is much more complex rather than static image, and this has a lot of appearance customization options.
 
@@ -367,7 +367,7 @@ Conical gradient has the following specific options:
 
 As general note, prefer to avoid conical gradients, they may affect performance significantly (some noticeable CPU load may appear).
 
-Besides the options above, common layout item options (e.g. transformation) can be also applied.
+Besides the options above, [common layout item options](#layout-definition) (e.g. transformation) can be also applied.
 
 ### Classic item
 
@@ -402,11 +402,11 @@ Options for the classic item are:
 - `separators` - [custom separators](https://github.com/Kolcha/DigitalClockNext/wiki/Custom-separator-characters) to use instead of ':', valid only for font-based skin
 - `base_height` - something like font size, but just for image-based skins (when `resource` is specified), has no effect for font-based skins
 
-The rest of geometry (spacing, for example) and appearance (background and texture, for example) customization options are the same as for static text item.
+The rest of geometry (spacing, for example) and appearance (background and texture, for example) customization options are the same as for [static text item](#static-item).
 
-Please note, there is no skin structure validation (or only very basic validation) compared to the "legacy skins", so it is complete your responsibility to provide a valid set of images and correctly describe them in the resources section.
+Please note, there is no skin structure validation (or only very basic validation) compared to the "legacy skins", so it is complete your responsibility to provide a valid set of images and correctly describe them in the [`resources` section](#resources-definition).
 
-Any common layout item options (e.g. transform) can be applied to the classic item.
+Any [common layout item options](#layout-definition) (e.g. transform) can be applied to the classic item.
 
 ### Placeholder item
 
@@ -449,7 +449,7 @@ Placeholder item has the following options:
 - `halign` - horizontal alignment, `left`/`center`/`right`, optional
 - `valign` - vertical alignment, `top`/`center`/`bottom`, optional
 
-The rest of possible options are common layout item options (like position or transform).
+The rest of possible options are [common layout item options](#layout-definition) (like position or transform).
 
 ## Examples
 
