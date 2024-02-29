@@ -53,13 +53,18 @@ The snippet below demonstrates bare minimum valid (but completely useless, as it
 The keys description follows:
 
 - `name` - skin name, arbitrary non-empty string, this will be displayed in the list of available skins, required
+
   Unicode characters are supported and allowed, but not recommended.
   Also avoid long strings (let's say 20-25 characters long).
   Both recommendations are based on some UI implementation details.
+
 - `layout` - array of layout items which defines how skin will look, see "[Layout definition](#layout-definition)" for details, mandatory
+
   This is the "heart" of the skin, here you describe everything from geometry to colors.
   It can contain a lot of different items connected in many ways, so thats why no UI with fixed set of options is possible.
+
 - `resources` - "dictionary" which specifies all resources used in skin, see "[Resources definition](#resources-definition)" for details, optional
+
   This is used to describe almost all (there are few exception) images (at least for now) used in the skin.
   The section is completely optional and may not present in config at all or just be empty as in the example above.
 
@@ -170,9 +175,13 @@ Each layout item is defined as JSON object, the example below shows the part of 
 ```
 
 - `type` - item type, required, there are several supported types of layout items, their description and all possible options follows
+
 - `pos` - item's position in parent layout coordinates, defined as (x, y) pair, see example above for details
+
   If the item is a child item of layout, it has no effect (as layout takes care about items positioning) and can be omitted, otherwise it should be specified.
+
   Every top-level item should have `pos` defined. If `pos` is not defined it defaults to (0,0).
+
 - `resize` - is item resize allowed, `false` by default, makes sense only if item is a part of layout
 
 There are also few options which allow to define some item's transformation, they take effect only if `resize` is set to `false`.
@@ -181,6 +190,7 @@ There are also few options which allow to define some item's transformation, the
 - `scaleX` - scaling coefficient in horizontal direction
 - `scaleY` - scaling coefficient in horizontal direction
 - `scale` - just a convenient option to set the same scaling coefficient in both directions
+
   If both per-direction and this convenient options are defined, per-direction options take precedence.
 
 ### Layout item
@@ -206,9 +216,13 @@ The common `type` option must be set to `layout` to define the layout type of it
 Layout item has the following unique options:
 
 - `vertical` - boolean value, `false` by default, if set to `true` layout will be vertical (layout is horizontal by default)
+
 - `spacing` - additional spacing between items, 0 by default
+
   Spacing also can be negative, this allows to place characters closer to each other or even to achieve their intersection.
+
 - `items` - list of layout's items (the same as top-level `layout` key), other layout can be included into this list
+
   At least one item must be included in this list.
 
 Additionally, items in the layout may have unique option recognized only by layout - item's alignment:
@@ -290,6 +304,7 @@ Options specific to text item are:
 
 - `text` - the value contains desired text, Unicode is fully supported (including emoji)
 - `font` - describes the font to use, all of its parameters are self-descriptive
+
   All font parameters and `font` key itself are optional, the corresponding values from default application font will be used instead.
 
 Geometry-related options are:
@@ -297,19 +312,27 @@ Geometry-related options are:
 - `vertical` - display text in vertical direction if set to `true`, `false` by default
 - `spacing` - additional spacing between characters, 0 by default, can be negative
 - `ignore_ax` - do not use the distance between characters in horizontal direction defined by font, just place characters one-by-one according to their width
+
   This is `false` by default (i.e. distance defined by font is respected), but sometimes it can be useful to enable it if font rendering doesn't produce desired result.
+
   Additional spacing defined by `spacing` option is used in either case.
+
 - `ignore_ay` - similar to `ignore_ax`, but in vertical direction
+
   In contrast to `ignore_ax`, it is `true` by default, this allows to avoid a lot of unnecessary vertical space for many "fancy" fonts. It is may be required to set it to `false` if multiline text is used.
 
 Appearance customization options are only `background` and `texture`. Both options are optional: if `background` is not defined - item will not have background (have transparent background), if `texture` is not defined - default text color will be used. Both these options have the same definition as described below.
 
 - `per_element` - apply customization per character instead of to the whole item (which actually layout under the hood)
+
 - `stretch` - stretch "customization texture" instead of tile (textures are tiled by default)
+
   This is only applicable to patterns, for the rest of options it makes no sense. See below for more details.
+
 - `color` - color to use for "texturing", string in HTML color format (actually any string supported by [`QColor`](https://doc.qt.io/qt-6/qcolor.html#fromString))
 - `gradient` - gradient to use for "texturing", multiple definitions are possible, details are provided below
 - `pattern` - image to be used as pattern for "texturing", just a file path relative to skin root
+
   If the image is smaller than destination customization area, it is tiled by default to fill all the area.
 
 `color`, `gradient`, and `pattern` options are exclusive, only one of them should be specified. In the example above they are provided altogether just for completeness.
@@ -340,10 +363,14 @@ Gradient can be defined following the next pattern:
 Omitted part (...) after the `type` key is type-specific parameters. Let's start with the options common for all gradients.
 
 - `type` - gradient type, must be one of `linear`/`radial`/`conical`, lowercase string, unrecognized string will lead to invalid gradient
+
 - `stops` - list of stop points in very simple format: position and color
+
   Any number of stops can be defined, but in general it is not recommended to use more than 5-6.
   Positions below zero or greater than one are clamped to the corresponding nearest values.
+
 - `spread` - spread method, must be one of `pad`/`reflect`/`repeat`, lowercase string, defaults to `pad` if absent or not recognized
+
   The spread method only has effect for linear and radial gradients. See [Qt documentation](https://doc.qt.io/qt-6/qgradient.html#details) for more details.
 
 In most cases, gradient-specific parameters are some coordinates, they are normalized in all cases, the coordinate range is in between 0 and 1, where (0, 0) means top left corner and (1, 1) means bottom right corner of the customization area. Coordinates are defined as simple JSON objects just with "x" and "y" variables: `{ "x": 25.3, "y": 27.1 }`, for example.
@@ -441,11 +468,16 @@ This item must have `placeholder` as the `type` value.
 Placeholder item has the following options:
 
 - `rect` - desired item geometry, its bounding rectangle, required
+
   Please note, this rectangle is not in absolute skin coordinates (i.e. defines its position in skin), it defines only item's geometry. Position in the skin can be explicitly defined by `pos` (one of the common layout item options) or just by putting this placeholder into layout item and letting it to calculate the position.
+
 - `ax` - the distance to the next item, optional, defaults to width
 - `ay` - the distance from the previous item to this one, optional, defaults to height
+
 - `content` - inner item to be aligned, any supported layout item, required
+
   Another placeholder item is also a valid content.
+
 - `halign` - horizontal alignment, `left`/`center`/`right`, optional
 - `valign` - vertical alignment, `top`/`center`/`bottom`, optional
 
@@ -691,10 +723,15 @@ Examples will be updated with format evolution. New examples for the particular 
 This section describes some missing (for now) but initially planned features which at least should appear in the nearest future.
 
 - any item customization
+
   Only skin and text items can be customized as so as they use classic skin under the hood, and it allows such customization, but any other items (for example, static ones) can't be customized, even this is supposed to be so.
+
 - possibility to use any installed classic skins
+
   Any classic skin used in the modern skin for time (or date) representation must be defined in modern skin. From one side this is correct - skin should be self-contained and complete, but from other side, it is too inconvenient for users - all existing skin resources should be copied and redefined if they want just to use some existing skin for time for example, and another one for date. It is planned to add the possibility just to use the name of any existing (visible in skin list) skin without such copying and redefining the resources.
+
 - user-defined overrides for some (but not all) skin options
+
   Modern skins are static, their configuration is written once and don't assume any tuning on run-time. This may be inconvenient for users - someone may find the skin they like but do not like, for example the color of specific elements. Providing the possibility to easily change such options on run-time (instead of editing skin's config file) will significantly improve user experience.
 
 These features are just highlights, actually many more options are also planned, but they are less significant than listed above and mostly "expected extensions" for the current first iteration API. No significant API or format changes are expected even technically implementation of some features requires pretty heavy changes. Stay tuned!
