@@ -12,3 +12,4 @@ Welcome to the DigitalClockNext wiki!
 - [Where are settings stored?](https://github.com/Kolcha/DigitalClockNext/wiki/Where-are-settings-stored%3F)
 - [Where to put custom skins?](https://github.com/Kolcha/DigitalClockNext/wiki/Where-to-put-custom-skins%3F)
 - [Extended legacy skin format](https://github.com/Kolcha/DigitalClockNext/wiki/Extended-legacy-skin-format)
+- [Modern skin](https://github.com/Kolcha/DigitalClockNext/wiki/Modern-skin)
