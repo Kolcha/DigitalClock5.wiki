@@ -46,7 +46,9 @@ The snippet below demonstrates bare minimum valid (but completely useless, as it
 {
     "name": "example skin",
     "layout": [],
-    "resources": {}
+    "resources": {},
+    "fonts": [],
+    "effects": {}
 }
 ```
 
@@ -67,6 +69,10 @@ The keys description follows:
 
   This is used to describe almost all (there are few exception) images (at least for now) used in the skin.
   The section is completely optional and may not present in config at all or just be empty as in the example above.
+
+- `fonts` - list of custom fonts used in the skin, see "[Custom fonts](#custom-fonts)" for more details and examples, optional
+
+- `effects` - "dictionary" which defines commonly used effects, see "[Effects definition](#effects-definition)" for details, optional
 
 ## Resources definition
 
@@ -128,6 +134,7 @@ Simplified way assumes only file names with no additional geometry information a
 Full-featured way assumes additional geometry information as it is described in [extended legacy format][legacy-format]. In this case dictionary should be provided instead of file name.
 
 ```json
+{
     "resources": {
         "skin1": {
             "0": {
@@ -142,6 +149,7 @@ Full-featured way assumes additional geometry information as it is described in 
             ...
         }
     }
+}
 ```
 
 "skin1" in the examples above is just a resource ID used to refer to this skin later.
@@ -151,6 +159,29 @@ The "file" key is required, the rest of the geometry-specific keys are optional 
 For the full list of required and optional keys/files also geometry parameters explanation please refer to [extended legacy format][legacy-format] description.
 
 It is recommended to place all skin-specific images into subfolder, just to do not mix images used for (primarily) time representation with any other images. But it is also completely fine to keep all of them at the same level in skin root folder.
+
+## Custom fonts
+
+It is possible to include custom fonts in skin and then later use them (just font family name, not a filename, like any other fonts available in the system) wherever they can be used, for example in [static text item](#static-item) or [classic skin item](#classic-item).
+
+Custom fonts are defined as a list of paths to the corresponding font files. All paths must be relative. In the example below, font files are placed just in skin's root folder, but they also can be placed in any subfolder.
+
+Please note that fonts definition is not a part of resources definition section, this is separate top-level section.
+
+```json
+{
+  "fonts": [
+    "DSEG7Classic-Regular.ttf",
+    "DSEG14Classic-Regular.ttf"
+  ]
+}
+```
+
+Complete skin that uses custom fonts (and where the example above was taken from) is one of default skins included in the sources. Its definition can be found [here](https://github.com/Kolcha/DigitalClockNext/tree/master/res/skins/dseg).
+
+True Type (.ttf files) and Open Type (.otf files) fonts should be supported on any platform, few more font formats may be supported on specific platforms (for example, on Linux even Mac-specific or web fonts can be used, but it doesn't work on Windows). Font collections (.ttc files) also should work.
+
+> Note: application doesn't work with font files directly, it relies on fonts support in Qt library, which in turn relies on a lot of platform-specific stuff. So, that's why it may vary.
 
 ## Layout definition
 
@@ -164,10 +195,12 @@ Each layout item is defined as JSON object, the example below shows the part of 
     {
       "type": "static",
       "pos": { "x": 20, "y": 50 },
+      "is_separator": true,
       "rotate": 10,
       "scaleX": 1.0,
       "scaleY": 1.0,
       "resize": false,
+      "effects": [],
       ...
     }
   ]
@@ -182,6 +215,10 @@ Each layout item is defined as JSON object, the example below shows the part of 
 
   Every top-level item should have `pos` defined. If `pos` is not defined it defaults to (0,0).
 
+- `is_separator` - just a marker to tell that the item should be considered as separator (aka "dots"), `false` by default
+
+  If it is set to `true`, the item will flash if the corresponding option is enabled in app settings.
+
 - `resize` - is item resize allowed, `false` by default, makes sense only if item is a part of layout
 
 There are also few options which allow to define some item's transformation, they take effect only if `resize` is set to `false`.
@@ -192,6 +229,12 @@ There are also few options which allow to define some item's transformation, the
 - `scale` - just a convenient option to set the same scaling coefficient in both directions
 
   If both per-direction and this convenient options are defined, per-direction options take precedence.
+
+- `effects` - list of visual effects that should be applied to the item, see "[Effects definition](#effects-definition)" for details and examples
+
+  This list may contain both in-place effect definitions (i.e. JSON objects) and strings which will refer to the corresponding effects defined in the [global "effects" section](#top-level-keys).
+
+  Effects are applied in the order they defined, the same set of effects but in the different order may produce different results, so the order is important.
 
 ### Layout item
 
@@ -204,6 +247,7 @@ Layout item is a container which allows to organize and position inner items aut
       "type": "layout",
       "vertical": false,
       "spacing": 4,
+      "ignore_advance": false,
       "items": []
       ...
     }
@@ -220,6 +264,10 @@ Layout item has the following unique options:
 - `spacing` - additional spacing between items, 0 by default
 
   Spacing also can be negative, this allows to place characters closer to each other or even to achieve their intersection.
+
+- `ignore_advance` - boolean value, `false` by default, if set to `true` layout will ignore the distance between items defined by the item itself (as a part of its geometry), and will place them just one-by-one preserving the `spacing`
+
+  This may be especially useful to set it to `true` for vertical layouts when font is used. Many fancy fonts have too much vertical spacing (just to fit all the nicely drawn characters), but due to particular use case it may not be needed and look not so nice, so ignoring this parameter will decrease the spacing significantly and will produce more visually pleasant result.
 
 - `items` - list of layout's items (the same as top-level `layout` key), other layout can be included into this list
 
@@ -482,6 +530,95 @@ Placeholder item has the following options:
 - `valign` - vertical alignment, `top`/`center`/`bottom`, optional
 
 The rest of possible options are [common layout item options](#layout-definition) (like position or transform).
+
+## Effects definition
+
+There are only few simple effects are supported, but thanks to the engine that implements and uses them, combinations of these simple effects are very powerful. But unfortunately, some understanding of the internal logic is required to achieve "the most creative" results. This document doesn't tend to be "perfectly complete" and cover all the possible scenarios (as "the sky is only the limit"), it rather gives some basic clues about how things work and how to describe them, the experimentation is the key to success.
+
+The sequence in which effects are applied to the item is important, as effects are chained, i.e. the output of one effect is passed to the input of the following. Understanding what effect does exactly may be required to achieve desired result.
+
+Effects listed in the global "effects" section are shared effects, they can be used in multiple places just by referencing their IDs (more details are below). This is convenient when the same effect should be used in multiple places in the skin, but it also has technical benefits - objects representing effects are literally shared, what reduces the amount of required resources and have some other benefits. So, definition of common stuff in the global "effects" section is highly encouraged.
+
+Global "effects" section is barely ID-effect dictionary, where ID is any valid JSON string (but let's limit it to only latin characters and no spaces) and effect definition is the one of objects described below (effect definition). These IDs can be used later in the "effects" list in [layout item definition](#layout-definition).
+
+### Background effect
+
+The background effect is the simplest one. It just adds some background to its input. Background can be solid color, gradient, or pattern. If image used as pattern is too small to cover all the item's rectangle, it is tiled. There is also an option to change this behavior and stretch the pattern instead.
+
+This effect fills the area equal item's rectangle in the rendering surface, then draws its input (the result of the previous effect or item itself if no previous effect exists) above it.
+
+Its definition is very simple:
+
+```json
+{
+  "type": "background",
+  "color": ...,
+  "gradient": ...,
+  "pattern": ...,
+  "stretch": false
+}
+```
+
+- `type` - type of the effect, must be `background`, required
+
+- `color`, `gradient`, and `pattern` options are exclusive, only one of them should be provided, required
+
+  If more than one is specified, which one will be used is undefined. The example above includes all of them just for completeness.
+
+  Values definition is the same as specified in the "[Static item](#static-item)" section.
+
+- `stretch` - boolean value that enables texture stretching instead of tiling, `false` by default, optional
+
+  This parameter has no effect for `color` and `gradient`, only for `pattern`.
+
+### Texturing effect
+
+The texturing effect is the another one simple effect. It applies texture to its input. More strictly speaking, texturing is applied not to the "input", but to the area occupied by the item in the target rendering surface, so anything already painted in this area is also affected. This side effect can be avoided using special "[New surface effect](#new-surface-effect)". So, consider this peculiarity when defining the effects.
+
+The definition of the texturing effect is the same as for [background effect](#background-effect), with the only difference - `type` must be set to `texture`:
+
+```json
+{
+  "type": "texture",
+  ...
+}
+```
+
+Refer to the "[Background effect](#background-effect)" section for all possible parameters description.
+
+### New surface effect
+
+The new surface effect is a special effect, it doesn't produce any visual effect, but changes effects processing pipeline instead. It was primary designed for usage in conjunction with "[Texturing effect](#texturing-effect)", but may be useful in other cases.
+
+What this effect does, it creates additional rendering surface, paints its input on it, and then copies rendering result to the primary rendering surface (where everything is painted). Such trick allows to avoid the problem mentioned in "[Texturing effect](#texturing-effect)" description just because the input of texturing effect is painted on this newly created completely empty surface and there is nothing else here what can be affected by the texturing process.
+
+Definition of the new surface effect is extremely simple:
+
+```json
+{
+  "type": "new_surface"
+}
+```
+
+The only thing that must be defined for it is `type`, it must be set to `new_surface`. This special effect doesn't have any other additional parameters.
+
+Sharing this effect has no practical benefits, so no need to define it the global "effects" section even it is used in many places, it can be freely defined in-place in per-item "effects" section (where the sequence of effects is defined). The example of this effect usage in conjunction with texturing effect is below:
+
+```json
+{
+  "effects": [
+    {
+      "type": "texture",
+      "color": "#8040f0"
+    },
+    {
+      "type": "new_surface"
+    }
+  ]
+}
+```
+
+The example above shows part of the [layout item definition](#layout-definition), anything except effects list is omitted. The sequence is important, also, for example, background effect may follow.
 
 ## Examples
 
