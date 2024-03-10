@@ -859,10 +859,6 @@ Examples will be updated with format evolution. New examples for the particular 
 
 This section describes some missing (for now) but initially planned features which at least should appear in the nearest future.
 
-- any item customization
-
-  Only skin and text items can be customized as so as they use classic skin under the hood, and it allows such customization, but any other items (for example, static ones) can't be customized, even this is supposed to be so.
-
 - possibility to use any installed classic skins
 
   Any classic skin used in the modern skin for time (or date) representation must be defined in modern skin. From one side this is correct - skin should be self-contained and complete, but from other side, it is too inconvenient for users - all existing skin resources should be copied and redefined if they want just to use some existing skin for time for example, and another one for date. It is planned to add the possibility just to use the name of any existing (visible in skin list) skin without such copying and redefining the resources.
