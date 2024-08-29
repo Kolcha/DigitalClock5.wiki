@@ -3,19 +3,19 @@ There is the only platform-dependent (but standard) place where user-created ski
 - Windows:
 
   ```
-  C:\Users\<your username>\AppData\Roaming\NickKorotysh\DigitalClockNext\skins
+  C:\Users\<your username>\AppData\Roaming\NickKorotysh\DigitalClock5\skins
   ```
 
 - macOS:
 
   ```
-  ~/Library/Application Support/NickKorotysh/DigitalClockNext/skins
+  ~/Library/Application Support/NickKorotysh/DigitalClock5/skins
   ```
 
 - Linux:
 
   ```
-  ~/.local/share/NickKorotysh/DigitalClockNext/skins
+  ~/.local/share/NickKorotysh/DigitalClock5/skins
   ```
 
 Windows portable version is a bit of an exception - custom skins can be placed in the "skins" folder alongside the executable.

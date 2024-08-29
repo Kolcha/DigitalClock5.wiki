@@ -1,4 +1,4 @@
-It is possible to configure the clock to display time/date in multiple lines. Custom [date/time format string](https://github.com/Kolcha/DigitalClockNext/wiki/Supported-date-time-formats) must be used to achieve this. The date/time string must contain "new line" character escape sequence (`\n`), each `\n` is considered as "line break". No `\n` should be at the end of format string.
+It is possible to configure the clock to display time/date in multiple lines. Custom [date/time format string](https://github.com/Kolcha/DigitalClock5/wiki/Supported-date-time-formats) must be used to achieve this. The date/time string must contain "new line" character escape sequence (`\n`), each `\n` is considered as "line break". No `\n` should be at the end of format string.
 
 For example, format string `hh\nmm` will produce 2 rows: the top one will contain hours, and the bottom one - minutes.
 

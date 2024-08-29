@@ -1,4 +1,4 @@
-Nightly builds can be downloaded [from ci (GitHub Actions)](https://github.com/Kolcha/DigitalClockNext/actions):
+Nightly builds can be downloaded [from ci (GitHub Actions)](https://github.com/Kolcha/DigitalClock5/actions):
 
 - pick the corresponding workflow on the left
 - pick the desired or latest commit (the topmost)

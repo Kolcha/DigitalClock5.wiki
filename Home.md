@@ -1,27 +1,26 @@
-Welcome to the DigitalClockNext wiki!
+Welcome to the DigitalClock5 wiki!
 
 <img src="https://digitalclock4.sourceforge.io/next/gh-wiki/home/1554383353-mco.svg" width="200" />
 
 General information
 
-- [About the portable version](https://github.com/Kolcha/DigitalClockNext/wiki/About-the-portable-version)
-- [Nightly builds](https://github.com/Kolcha/DigitalClockNext/wiki/Nightly-builds)
+- [About the portable version](https://github.com/Kolcha/DigitalClock5/wiki/About-the-portable-version)
+- [Nightly builds](https://github.com/Kolcha/DigitalClock5/wiki/Nightly-builds)
 
 Basic usage
 
-- [Quickstart guide](https://github.com/Kolcha/DigitalClockNext/wiki/Quickstart-guide)
-- [Multiple timezones](https://github.com/Kolcha/DigitalClockNext/wiki/Multiple-timezones)
-- [Where to put custom skins](https://github.com/Kolcha/DigitalClockNext/wiki/Where-to-put-custom-skins)
-- [Where settings are stored](https://github.com/Kolcha/DigitalClockNext/wiki/Where-settings-are-stored)
+- [Quickstart guide](https://github.com/Kolcha/DigitalClock5/wiki/Quickstart-guide)
+- [Multiple timezones](https://github.com/Kolcha/DigitalClock5/wiki/Multiple-timezones)
+- [Where to put custom skins](https://github.com/Kolcha/DigitalClock5/wiki/Where-to-put-custom-skins)
+- [Where settings are stored](https://github.com/Kolcha/DigitalClock5/wiki/Where-settings-are-stored)
 
 Advanced usage
 
-- [Multiple lines](https://github.com/Kolcha/DigitalClockNext/wiki/Multiple-lines)
-- [Custom separator characters](https://github.com/Kolcha/DigitalClockNext/wiki/Custom-separator-characters)
-- [How to create a skin](https://github.com/Kolcha/DigitalClockNext/wiki/How-to-create-a-skin)
+- [Multiple lines](https://github.com/Kolcha/DigitalClock5/wiki/Multiple-lines)
+- [Custom separator characters](https://github.com/Kolcha/DigitalClock5/wiki/Custom-separator-characters)
+- [How to create a skin](https://sourceforge.net/p/digitalclock4/wiki/How%20to%20create%20skin/)
 
 Reference
 
-- [Supported date/time formats](https://github.com/Kolcha/DigitalClockNext/wiki/Supported-date-time-formats)
-- [Extended legacy skin format](https://github.com/Kolcha/DigitalClockNext/wiki/Extended-legacy-skin-format)
-- [Modern skin format](https://github.com/Kolcha/DigitalClockNext/wiki/Modern-skin-format)
+- [Supported date/time formats](https://github.com/Kolcha/DigitalClock5/wiki/Supported-date-time-formats)
+- [Extended legacy skin format](https://github.com/Kolcha/DigitalClock5/wiki/Extended-legacy-skin-format)
