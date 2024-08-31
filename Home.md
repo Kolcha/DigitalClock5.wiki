@@ -20,6 +20,11 @@ Advanced usage
 - [Custom separator characters](https://github.com/Kolcha/DigitalClock5/wiki/Custom-separator-characters)
 - [How to create a skin](https://sourceforge.net/p/digitalclock4/wiki/How%20to%20create%20skin/)
 
+Help project
+
+- [Translate](https://github.com/Kolcha/DigitalClock5/wiki/Translate)
+- [Donate](https://github.com/Kolcha/DigitalClock5/wiki/Donate)
+
 Reference
 
 - [Supported date/time formats](https://github.com/Kolcha/DigitalClock5/wiki/Supported-date-time-formats)
