@@ -28,4 +28,5 @@ Help project
 Reference
 
 - [Supported date/time formats](https://github.com/Kolcha/DigitalClock5/wiki/Supported-date-time-formats)
+- [Supported time zone formats](https://github.com/Kolcha/DigitalClock5/wiki/Supported-time-zone-formats)
 - [Extended legacy skin format](https://github.com/Kolcha/DigitalClock5/wiki/Extended-legacy-skin-format)
