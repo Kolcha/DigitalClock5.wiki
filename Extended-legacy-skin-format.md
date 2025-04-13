@@ -68,8 +68,6 @@ New legacy format relaxes next requirements (hence making new skins **incompatib
 The extension
 -------------
 
-Extension to legacy skin format introduces HighDPI skins support (for raster images, vector images are HighDPI-compatible by default). To enable this feature, files with `@2x` suffix should be added alongside with main (without the suffix) files, e.g. _'s1.png'_ and _'s1@2x.png'_. Only `@2x` suffix is supported for now. Only files without the suffix should be referenced in _'skin.ini'_.
-
 Another extension to legacy format is much more important - it brings font-like rendering, i.e. the possibility to describe how to align glyphs relative to some baseline, what spacing between characters to use (not necessary image width!), and where to put the next character. More details are below.
 
 Visual representation (example with 2 adjacent characters):
