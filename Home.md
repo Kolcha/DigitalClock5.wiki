@@ -7,6 +7,7 @@ General information
 - [About the portable version](https://github.com/Kolcha/DigitalClock5/wiki/About-the-portable-version)
 - [Nightly builds](https://github.com/Kolcha/DigitalClock5/wiki/Nightly-builds)
 - [Frequently asked questions (FAQ)](https://github.com/Kolcha/DigitalClock5/wiki/Frequently-asked-questions)
+- [Linux](https://github.com/Kolcha/DigitalClock5/wiki/Linux)
 
 Basic usage
 
